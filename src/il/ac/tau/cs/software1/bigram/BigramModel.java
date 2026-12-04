@@ -153,7 +153,7 @@ public class BigramModel {
             for (int i = 0; i < mVocabulary.length; i++){
                 for (int j =0; j < mBigramCounts.length; j++){
                     if (mBigramCounts[i][j] > 0) {
-                        bw.write(i + "," +mBigramCounts[i][j]);
+                        bw.write(i + "," + j + ":" + mBigramCounts[i][j]);
                         bw.newLine();
                     }
                 }
