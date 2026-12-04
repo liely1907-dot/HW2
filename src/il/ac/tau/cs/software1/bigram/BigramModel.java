@@ -166,7 +166,6 @@ public class BigramModel {
      */
     public void loadModel(String fileName) throws IOException { // Question 4
         int size = 0;
-        try (BufferedReader br = new B)
     }
 
     /*
