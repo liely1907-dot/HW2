@@ -2,6 +2,10 @@ package il.ac.tau.cs.software1.bigram;
 
 import java.io.IOException;
 import java.util.Locale;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.FileReader;
+import java.io.FileWriter;
 
 public class BigramModel {
     public static final int MAX_VOCABULARY_SIZE = 14500;
@@ -79,8 +83,31 @@ public class BigramModel {
      * @post: mBigramCounts = prev(mBigramCounts)
      */
     public String[] buildVocabularyIndex(String fileName) throws IOException { // Question 1
-        // TODO: implement
-        return null;
+        String [] temp_vocab = new String [MAX_VOCABULARY_SIZE];
+        int count_legal = 0;
+        try (BufferedReader br = new BufferedReader(new FileReader(fileName))) {
+            String line;
+            while (count_legal < MAX_VOCABULARY_SIZE && (line = br.readLine()) != null) {
+                if (line.trim().isEmpty()){ continue; }
+                String [] curr_line = line.trim().split("\\s+");
+                for (int i = 0; i < curr_line.length; i++){
+                    if (count_legal == MAX_VOCABULARY_SIZE){ break; }
+                    String curr_w = normalizeWord(curr_line[i]);
+                    if (curr_w != null){
+                        if (findIndex(temp_vocab, curr_w) == ELEMENT_NOT_FOUND){
+                            temp_vocab[count_legal] = curr_w;
+                            count_legal++;
+                        }
+                    }
+                }
+
+    }
+
+}       String [] res_vocab = new String[count_legal];
+        for (int i = 0; i < count_legal; i++){
+            res_vocab[i] = temp_vocab[i];
+        }
+        return res_vocab;
     }
 
     /*
@@ -88,8 +115,25 @@ public class BigramModel {
      * @post: mBigramCounts = prev(mBigramCounts)
      */
     public int[][] buildCountsArray(String fileName, String[] vocabulary) throws IOException { // Question 2
-        // TODO: implement
-        return null;
+        int [][] count_array = new int[vocabulary.length][vocabulary.length];
+        try (BufferedReader br = new BufferedReader(new FileReader(fileName))) {
+            String line;
+            while ((line = br.readLine()) != null){
+                if (line.trim().isEmpty()){ continue; }
+                String [] curr_line = line.trim().split("\\s+");
+                for (int i = 0; i < curr_line.length - 1; i++){
+                    String w1 = normalizeWord(curr_line[i]), w2 = normalizeWord(curr_line[i+1]);
+                    if (w1 != null && w2 != null){
+                        if (findIndex(vocabulary, w1) == ELEMENT_NOT_FOUND || findIndex(vocabulary, w2) == ELEMENT_NOT_FOUND){
+                            continue;
+                        }
+                        count_array[findIndex(vocabulary, w1)][findIndex(vocabulary, w2)]++;
+                    }
+
+                }
+            }
+        }  
+        return count_array;
     }
 
     /*
@@ -97,14 +141,32 @@ public class BigramModel {
      * @pre: fileName is a legal file path
      */
     public void saveModel(String fileName) throws IOException { // Question 3
-        // TODO: implement
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter(fileName + VOC_FILE_SUFFIX))){
+            bw.write(mVocabulary.length + " words");
+            bw.newLine();
+            for (int i = 0; i < mVocabulary.length; i++){
+                bw.write(i + "," + mVocabulary[i]);
+                bw.newLine();
+            }
+        }
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter(fileName + COUNTS_FILE_SUFFIX))){
+            for (int i = 0; i < mVocabulary.length; i++){
+                for (int j =0; j < mBigramCounts.length; j++){
+                    if (mBigramCounts[i][j] > 0) {
+                        bw.write(i + "," +mVocabulary[i]);
+                        bw.newLine();
+                    }
+                }
+            }
+        }
     }
 
     /*
      * @pre: fileName is a legal file path
      */
     public void loadModel(String fileName) throws IOException { // Question 4
-        // TODO: implement
+        int size = 0;
+        try (BufferedReader br = new B)
     }
 
     /*
